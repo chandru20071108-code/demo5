@@ -1,39 +1,43 @@
-name: PulseWorks AI CI
+﻿name: PulseWorks AI CI
 
-on: 
+on:
   push:
     branches:
-       -main
-       -develop
+      - main
+      - develop
   pull_request:
     branches:
-       -main
-       -develop
+      - main
+      - develop
+
 permissions:
   contents: read
-  
+
 jobs:
-   backend-tests:
-        name: Backend Jest Tests
+  backend-tests:
+    name: Backend Jest Tests
+    runs-on: ubuntu-latest
 
-        runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backendwork
 
-        steps:
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-        - name: Checkout repository
-          uses: actions/checkout@v4
-        
-        - name: Setup Node.js
-          uses: actions/setup-node@v4
-          with:
-            node-version: '24'
-            cache: npm
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: backendwork/package-lock.json
 
-        - name: Create test environment
-          run: touch .env.test 
+      - name: Install dependencies
+        run: npm ci
 
-        - name: Run jest tests
-          run: npm test
-          env:
-            MONGODB_URI: ${{ secrets.MONGODB_URI }}
-            JWT_SECRET: ${{ secrets.JWT_SECRET }}
+      - name: Run Jest tests
+        run: npm test -- --runInBand
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
