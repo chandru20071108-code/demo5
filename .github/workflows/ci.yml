@@ -39,5 +39,5 @@ jobs:
       - name: Run Jest tests
         run: npm test -- --runInBand
         env:
-          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          MONGO_URI: ${{ secrets.MONGODB_URI }}
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
