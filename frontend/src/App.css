@@ -1,0 +1,113 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0e7ff, #f5f3ff);
+}
+
+.auth-container,
+.dashboard {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.auth-card,
+.dashboard-card {
+  background: white;
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+}
+
+.auth-card h1,
+.dashboard-card h1 {
+  color: #27245c;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.auth-card > p,
+.dashboard-card p {
+  color: #777;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.auth-card label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #333;
+  font-weight: 600;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: #635bdb;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 22px;
+  background: #635bdb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #4941bd;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #dc2626;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.success {
+  color: #15803d;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.switch-link {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.switch-link a {
+  color: #635bdb;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.dashboard-card {
+  text-align: center;
+}
